@@ -236,6 +236,7 @@
     <string name="open_link_title">Ouvrir un lien externe ?</string>
     <string name="open_link_body">Ceci va ouvrir %1$s dans votre navigateur :</string>
     <string name="open_link_what_repository">le dépôt GitHub public de NextSH</string>
+    <string name="open_link_what_privacy_policy">la politique de confidentialité de NextSH</string>
     <string name="open_link_confirm">Ouvrir</string>
 
     <!-- ────────────────────────────────────────────────────────────────────
@@ -370,6 +371,8 @@
     <string name="settings_section_sync">Synchronisation LAN</string>
     <string name="settings_section_danger">Zone dangereuse</string>
     <string name="settings_section_about">À propos</string>
+    <string name="settings_label_version">Version</string>
+    <string name="settings_label_privacy_policy">Politique de confidentialité</string>
 
     <string name="settings_label_connection_timeout">Délai de connexion (s)</string>
     <string name="settings_label_terminal_font_size">Taille de police du terminal</string>

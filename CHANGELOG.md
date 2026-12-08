@@ -8,6 +8,25 @@ NextSH ships two products from one codebase, versioned independently:
 grouped by release date; bullets are tagged `[All]`, `[Android]` or
 `[Desktop]` to indicate the platform(s) they apply to.
 
+## [android-v1.1.1] - 2026-12-08
+
+Android only. This release adds the privacy policy and a link to it in the
+app, ahead of the Google Play listing. Nothing else changes in the app.
+
+### Added
+- [Android] Settings, About: a "Privacy policy" entry opens the policy in the
+  browser.
+- [All] `PRIVACY.md`: the privacy policy of both products. NextSH has no
+  server of its own, no account and no advertising; the document lists what
+  stays on the device, the network connections the app makes and the Android
+  permissions it asks for.
+
+### Changed
+- [All] The GitHub Actions workflow no longer starts on pushes and pull
+  requests. It can still be started by hand from the Actions tab.
+- [All] The README describes the current scope of the `.nextsh` backup
+  (snippets, themes, known hosts and display settings since 1.1.0).
+
 ## [android-v1.1.0] / [desktop-v1.1.0] - 2026-11-19
 
 Feature release for both products: backup format 2, automatic app lock and

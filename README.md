@@ -1,6 +1,6 @@
 # NextSH
 
-[![Version](https://img.shields.io/badge/version-1.1.0-8B1A2F)](https://github.com/Hilen-Techtical/NextSH/releases)
+[![Version](https://img.shields.io/badge/version-1.1.1-8B1A2F)](https://github.com/Hilen-Techtical/NextSH/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-C9A84C)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/Hilen-Techtical/NextSH/releases)
 
@@ -18,7 +18,7 @@ Built by [Techtical](https://www.techtical.fr).
 
 | Platform | Format | File |
 |---|---|---|
-| Android | APK | [NextSH-1.1.0.apk](https://github.com/Hilen-Techtical/NextSH/releases/download/android-v1.1.0/NextSH-1.1.0.apk) |
+| Android | APK | [NextSH-1.1.1.apk](https://github.com/Hilen-Techtical/NextSH/releases/download/android-v1.1.1/NextSH-1.1.1.apk) |
 | Windows | MSI installer | [NextSH-1.1.0.msi](https://github.com/Hilen-Techtical/NextSH/releases/download/desktop-v1.1.0/NextSH-1.1.0.msi) |
 | Windows | EXE installer | [NextSH-1.1.0-setup.exe](https://github.com/Hilen-Techtical/NextSH/releases/download/desktop-v1.1.0/NextSH-1.1.0-setup.exe) |
 | Linux | AppImage | [NextSH-1.1.0.AppImage](https://github.com/Hilen-Techtical/NextSH/releases/download/desktop-v1.1.0/NextSH-1.1.0.AppImage) |
@@ -50,9 +50,10 @@ Built by [Techtical](https://www.techtical.fr).
 - Biometric SSH keys: EC P-256 in hardware Keystore (TEE/StrongBox), per-use BiometricPrompt
 - Encrypted backup export/import (`.nextsh` format, AES-256-GCM + PBKDF2).
   The backup covers hosts, tunnels, SSH keys with their private keys and
-  passphrases, passwords and certificates. It does not include snippets,
-  custom terminal themes, settings, known-host fingerprints, the LAN sync
-  enrolment (by design) or biometric keys (hardware-bound by design)
+  passphrases, passwords, certificates, snippets, custom terminal themes,
+  known-host fingerprints and a few display settings. It does not include
+  security settings, the LAN sync enrolment (by design) or biometric keys
+  (hardware-bound by design)
 
 ### SSH Tunneling
 - Local port forwarding (`-L`), remote port forwarding (`-R`), dynamic SOCKS5 proxy (`-D`)
@@ -92,7 +93,7 @@ Built by [Techtical](https://www.techtical.fr).
 ### Android
 ```bash
 ./gradlew assembleRelease       # APK in app/build/outputs/apk/release/
-./gradlew :app:test             # 412 unit tests
+./gradlew :app:test             # unit tests
 ./gradlew :app:lint
 ```
 

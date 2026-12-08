@@ -82,7 +82,6 @@ import com.composables.icons.lucide.Trash2
 import com.composables.icons.lucide.TriangleAlert
 import fr.techtical.nextsh.BuildConfig
 import fr.techtical.nextsh.R
-import fr.techtical.nextsh.core.RepositoryUrls
 import fr.techtical.nextsh.core.lock.AutoLockDelay
 import fr.techtical.nextsh.data.preferences.SCROLLBACK_STEPS
 import fr.techtical.nextsh.data.preferences.nearestScrollbackStep
@@ -150,7 +149,8 @@ fun SettingsScreen(
     val syncState by viewModel.syncState.collectAsState()
     var showWipeDialog by remember { mutableStateOf(false) }
     // Saveable : « ouvrir le lien » n'est pas destructif, la rotation ne doit pas le fermer.
-    var showAboutLinkDialog by rememberSaveable { mutableStateOf(false) }
+    // Le lien en attente de confirmation (dépôt ou politique de confidentialité), null sans dialogue.
+    var aboutLink by rememberSaveable { mutableStateOf<AboutLink?>(null) }
     val context = LocalContext.current
 
     // Second step of the wipe: the word to type. Not a secret, but it must not survive the dialog.
@@ -370,7 +370,7 @@ fun SettingsScreen(
             // ── À propos ─────────────────────────────────────────────────────
             FormSection(
                 title = stringResource(R.string.section_about),
-                modifier = Modifier.clickable { showAboutLinkDialog = true },
+                modifier = Modifier.clickable { aboutLink = AboutLink.REPOSITORY },
                 titleTrailing = {
                     Icon(
                         imageVector = Lucide.ExternalLink,
@@ -413,6 +413,13 @@ fun SettingsScreen(
                         )
                     }
                 }
+                // Son propre bouton : le reste de la carte ouvre le dépôt, celui-ci la politique
+                // de confidentialité (lien exigé dans l app par Google Play).
+                BtnSecondaryFull(
+                    onClick = { aboutLink = AboutLink.PRIVACY_POLICY },
+                    icon = Lucide.ExternalLink,
+                    label = stringResource(R.string.action_privacy_policy),
+                )
             }
 
             Spacer(Modifier.height(Spacing.Xl))
@@ -548,10 +555,10 @@ fun SettingsScreen(
         )
     }
 
-    // ── Dialogue confirmation ouverture lien externe (dépôt GitHub) ─────
-    if (showAboutLinkDialog) {
+    // ── Dialogue confirmation ouverture lien externe (dépôt GitHub, politique de confidentialité) ─────
+    aboutLink?.let { link ->
         AlertDialog(
-            onDismissRequest = { showAboutLinkDialog = false },
+            onDismissRequest = { aboutLink = null },
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
@@ -580,12 +587,12 @@ fun SettingsScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.Sm)) {
                     Text(
-                        text = stringResource(R.string.dialog_open_repo_body),
+                        text = stringResource(link.bodyRes),
                         color = TextSecondary,
                         fontSize = 13.sp,
                     )
                     Text(
-                        text = RepositoryUrls.GITHUB,
+                        text = link.url,
                         color = Gold,
                         fontFamily = JetBrainsMonoFamily,
                         fontWeight = FontWeight.Medium,
@@ -598,20 +605,20 @@ fun SettingsScreen(
                     onClick = {
                         try {
                             context.startActivity(
-                                Intent(Intent.ACTION_VIEW, Uri.parse(RepositoryUrls.GITHUB))
+                                Intent(Intent.ACTION_VIEW, Uri.parse(link.url))
                             )
                         } catch (_: ActivityNotFoundException) {
                             // Aucun navigateur installé : silencieux ; l'utilisateur
                             // peut copier l'URL depuis le dialog avant fermeture.
                         }
-                        showAboutLinkDialog = false
+                        aboutLink = null
                     },
                 ) {
                     Text(stringResource(R.string.action_open_link), color = Burgundy)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showAboutLinkDialog = false }) {
+                TextButton(onClick = { aboutLink = null }) {
                     Text(stringResource(R.string.action_cancel), color = TextSecondary)
                 }
             },

@@ -483,19 +483,3 @@ internal fun screenForTab(tab: SidebarTab): Screen = when (tab) {
     SidebarTab.TRANSFERS -> Screen.Transfers
     SidebarTab.SETTINGS -> Screen.Settings
 }
-
-/**
- * Ouvre [url] dans le navigateur système via `Desktop.browse`. Garde-fou
- * schéma : seules les URLs `http`/`https` sont transmises à l'AWT, ce qui
- * bloque les schémas dangereux (`file://`, `javascript:`, `shell:`, …)
- * qui pourraient déclencher l'exécution de ressources locales si une URL
- * malicieuse était stockée dans la constante (défense en profondeur).
- * Les exceptions AWT (Desktop non supporté, navigateur introuvable) sont
- * absorbées silencieusement : on ne dispose pas d'un canal de feedback
- * UI à ce niveau et l'utilisateur peut copier l'URL depuis le dialog.
- */
-private fun openExternalLink(url: String) {
-    val scheme = runCatching { java.net.URI(url).scheme?.lowercase() }.getOrNull()
-    if (scheme != "http" && scheme != "https") return
-    runCatching { java.awt.Desktop.getDesktop().browse(java.net.URI(url)) }
-}

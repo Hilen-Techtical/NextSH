@@ -201,6 +201,7 @@
     <string name="open_link_title">Open external link?</string>
     <string name="open_link_body">This will open %1$s in your browser:</string>
     <string name="open_link_what_repository">the public NextSH GitHub repository</string>
+    <string name="open_link_what_privacy_policy">the NextSH privacy policy</string>
     <string name="open_link_confirm">Open</string>
 
     <!-- Cmd+K palette -->
@@ -312,6 +313,8 @@
     <string name="settings_section_sync">LAN sync</string>
     <string name="settings_section_danger">Danger zone</string>
     <string name="settings_section_about">About</string>
+    <string name="settings_label_version">Version</string>
+    <string name="settings_label_privacy_policy">Privacy policy</string>
 
     <string name="settings_label_connection_timeout">Connection timeout (s)</string>
     <string name="settings_label_terminal_font_size">Terminal font size</string>

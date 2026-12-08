@@ -64,6 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ChevronDown
+import com.composables.icons.lucide.ExternalLink
 import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Palette
@@ -73,10 +74,15 @@ import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.Trash2
 import com.composables.icons.lucide.TriangleAlert
+import fr.techtical.nextsh.desktop.DesktopBuildInfo
+import fr.techtical.nextsh.desktop.RepositoryUrls
+import fr.techtical.nextsh.desktop.components.OpenLinkConfirmDialog
 import fr.techtical.nextsh.desktop.components.PageHeader
+import fr.techtical.nextsh.desktop.components.VersionText
 import fr.techtical.nextsh.desktop.components.relativeTimeLabel
 import fr.techtical.nextsh.desktop.components.rememberNowTicking
 import fr.techtical.nextsh.desktop.core.security.WindowSecurityHelper
+import fr.techtical.nextsh.desktop.openExternalLink
 import fr.techtical.nextsh.desktop.scope.rememberScreenViewModel
 import fr.techtical.nextsh.desktop.sessions.ThemePickerDialog
 import fr.techtical.nextsh.desktop.sync.LanSyncServer
@@ -133,6 +139,10 @@ import fr.techtical.nextsh.desktop.generated.resources.settings_label_sync_enabl
 import fr.techtical.nextsh.desktop.generated.resources.settings_label_sync_enrolled
 import fr.techtical.nextsh.desktop.generated.resources.settings_label_terminal_font
 import fr.techtical.nextsh.desktop.generated.resources.settings_label_wipe_vault
+import fr.techtical.nextsh.desktop.generated.resources.open_link_what_privacy_policy
+import fr.techtical.nextsh.desktop.generated.resources.settings_label_privacy_policy
+import fr.techtical.nextsh.desktop.generated.resources.settings_label_version
+import fr.techtical.nextsh.desktop.generated.resources.settings_section_about
 import fr.techtical.nextsh.desktop.generated.resources.settings_section_connection
 import fr.techtical.nextsh.desktop.generated.resources.settings_section_danger
 import fr.techtical.nextsh.desktop.generated.resources.settings_section_security
@@ -220,6 +230,8 @@ fun SettingsScreen(
     // Global terminal-themes manager (manage-only ThemePickerDialog). No host to
     // assign to: pure create/edit/delete with live-apply to open sessions.
     var showThemeManager by remember { mutableStateOf(false) }
+    // Dialogue de confirmation avant d'ouvrir la politique de confidentialité dans le navigateur.
+    var showPrivacyLinkDialog by remember { mutableStateOf(false) }
 
     // B3 self-heal: simply opening Settings re-checks the LAN sync server and
     // restarts it if it should be running but died (e.g. a transient "no LAN
@@ -411,6 +423,25 @@ fun SettingsScreen(
                 )
             }
 
+            // À propos : la version, et la politique de confidentialité, ouverte dans le
+            // navigateur après le même dialogue de confirmation que le dépôt GitHub.
+            @Composable
+            fun AboutSection() = SettingsSection(title = stringResource(Res.string.settings_section_about)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(Res.string.settings_label_version), color = TextPrimary, fontSize = 13.sp)
+                    VersionText(version = DesktopBuildInfo.VERSION, fontSize = 12.sp)
+                }
+                SecondaryRowButton(
+                    icon = Lucide.ExternalLink,
+                    label = stringResource(Res.string.settings_label_privacy_policy),
+                    onClick = { showPrivacyLinkDialog = true },
+                )
+            }
+
             when (columns) {
                 3 -> Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -437,6 +468,7 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(Spacing.Xl),
                     ) {
                         SyncSection()
+                        AboutSection()
                     }
                 }
                 2 -> Row(
@@ -461,6 +493,7 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(Spacing.Xl),
                     ) {
                         SyncSection()
+                        AboutSection()
                     }
                 }
                 else -> Column(
@@ -474,9 +507,23 @@ fun SettingsScreen(
                     SyncSection()
                     SecuritySection()
                     DangerSection()
+                    AboutSection()
                 }
             }
         }
+    }
+
+    // ── Confirmation avant d'ouvrir la politique de confidentialité ──────────
+    if (showPrivacyLinkDialog) {
+        OpenLinkConfirmDialog(
+            url = RepositoryUrls.PRIVACY_POLICY,
+            what = stringResource(Res.string.open_link_what_privacy_policy),
+            onConfirm = {
+                openExternalLink(RepositoryUrls.PRIVACY_POLICY)
+                showPrivacyLinkDialog = false
+            },
+            onDismiss = { showPrivacyLinkDialog = false },
+        )
     }
 
     // ── Manager de thèmes (manage-only ThemePickerDialog) ────────────────────

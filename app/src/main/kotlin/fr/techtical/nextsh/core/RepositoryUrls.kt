@@ -15,4 +15,12 @@ object RepositoryUrls {
      * des README et de `scripts/publish-release.sh`.
      */
     const val GITHUB = "https://github.com/Hilen-Techtical/NextSH"
+
+    /**
+     * Politique de confidentialité publique : le fichier `PRIVACY.md` à la
+     * racine du dépôt public, branche `main`. Google Play exige ce lien dans
+     * l application elle-même, en plus de celui de la fiche Play Console : les
+     * deux doivent rester identiques.
+     */
+    const val PRIVACY_POLICY = "$GITHUB/blob/main/PRIVACY.md"
 }

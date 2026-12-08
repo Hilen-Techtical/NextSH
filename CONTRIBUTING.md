@@ -44,7 +44,7 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 ```bash
 ./gradlew assembleDebug         # debug APK in app/build/outputs/apk/debug/
 ./gradlew assembleRelease       # release APK
-./gradlew :app:test             # 412 unit tests
+./gradlew :app:test             # unit tests
 ./gradlew :app:lint
 ./gradlew installDebug          # install on connected device
 ```
@@ -75,23 +75,26 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 ### Tests
 
 ```bash
-./gradlew :app:test                # Android unit tests (412)
+./gradlew :app:test                # Android unit tests
 ./gradlew :shared:desktopTest      # KMP shared (CRDT, ECDH, codecs)
 ./gradlew :desktop:desktopTest     # Desktop (LAN sync server, vault, tunnels)
 ```
 
 ## Continuous integration
 
-Every pull request is gated by GitHub Actions (`.github/workflows/ci.yml`):
+The GitHub Actions workflow (`.github/workflows/ci.yml`) does not run on its
+own: pushes and pull requests no longer start it. A maintainer can start it by
+hand from the Actions tab. It then does the following:
 
 - the committed Gradle wrapper is integrity-checked
   (`gradle/actions/wrapper-validation`),
 - `:app` is assembled, unit-tested, and linted (debug variant),
 - `:shared` and `:desktop` JVM tests run (`desktopTest`, under a virtual display).
 
-CI is **debug-only**, no signing keys are used or needed. Release artifacts
-(signed APK, MSI/EXE, AppImage/deb) are built and signed internally. Please make
-sure these checks pass locally before opening a PR.
+The workflow is **debug-only**, no signing keys are used or needed. Release
+artifacts (signed APK, MSI/EXE, AppImage/deb) are built and signed internally.
+Since nothing checks a pull request automatically, please run the commands of
+the Tests section above locally before opening one.
 
 ## Workflow
 

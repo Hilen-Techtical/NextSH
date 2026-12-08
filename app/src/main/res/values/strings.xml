@@ -521,7 +521,9 @@
     <string name="dialog_external_nav_message">Cette page tente d\'ouvrir une URL externe.</string>
     <string name="dialog_open_link_title">Ouvrir un lien externe ?</string>
     <string name="dialog_open_repo_body">Ceci va ouvrir le dépôt GitHub public de NextSH dans votre navigateur :</string>
+    <string name="dialog_open_privacy_body">Ceci va ouvrir la politique de confidentialité de NextSH dans votre navigateur :</string>
     <string name="action_open_link">Ouvrir</string>
+    <string name="action_privacy_policy">Politique de confidentialité</string>
     <string name="dialog_external_nav_warning">Le trafic ne sera plus protégé par le tunnel SSH.</string>
     <string name="browser_auth_title">Connexion requise</string>
     <string name="browser_auth_message">Le service local %1$s demande des identifiants.</string>

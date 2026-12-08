@@ -1,13 +1,13 @@
 name: CI
 
-# Build + test gating for pull requests and pushes to main.
+# Build + test checks, started by hand only (Actions tab, "Run workflow").
+# Automatic runs on pushes to main and on pull requests are switched off:
+# the test suites are run locally before every release.
 # Debug-only: no signing keys / keystores are used or required (release
 # artifacts are built and signed internally). See CONTRIBUTING.md.
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

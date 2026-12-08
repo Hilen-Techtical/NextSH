@@ -35,7 +35,8 @@ class HardcodedTextStringsTest {
         "browser_external_", "browser_action_", "browser_tunnel_disconnected", "browser_kcef_",
         "fido2_enroll_windows_waiting_", "fido2_enroll_error_", "fido2_enroll_btn_start_windows",
         "sync_error_", "known_hosts_subtitle_", "transfers_summary_", "enrolled_devices_error_",
-        "host_detail_error_", "tunnel_config_error_", "vault_error_", "auth_error_fido2_transport", "auth_error_fido2_failed", "open_link_what_repository",
+        "host_detail_error_", "tunnel_config_error_", "vault_error_", "auth_error_fido2_transport", "auth_error_fido2_failed", "open_link_what_",
+        "settings_section_about", "settings_label_version", "settings_label_privacy_policy",
     )
 
     private val addedKeys by lazy {

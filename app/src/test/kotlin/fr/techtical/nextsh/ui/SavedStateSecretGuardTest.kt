@@ -118,7 +118,7 @@ class SavedStateSecretGuardTest {
         assertTrue(terminal.contains("viewModel.pendingSnippet"), "read from the ViewModel")
 
         val settings = code("ui/settings/SettingsScreen.kt")
-        assertTrue(settings.contains("var showAboutLinkDialog by rememberSaveable"))
+        assertTrue(settings.contains("var aboutLink by rememberSaveable"))
         assertTrue(settings.contains("var showWipeDialog by remember {"))
         assertTrue(code("ui/vault/VaultScreen.kt").contains("var showGenerateDialog by rememberSaveable"))
     }

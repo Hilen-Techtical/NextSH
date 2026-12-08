@@ -515,7 +515,9 @@
     <string name="dialog_external_nav_warning">Traffic will no longer be protected by the SSH tunnel.</string>
     <string name="dialog_open_link_title">Open external link?</string>
     <string name="dialog_open_repo_body">This will open the NextSH public GitHub repository in your browser:</string>
+    <string name="dialog_open_privacy_body">This will open the NextSH privacy policy in your browser:</string>
     <string name="action_open_link">Open</string>
+    <string name="action_privacy_policy">Privacy policy</string>
     <string name="browser_auth_title">Sign-in required</string>
     <string name="browser_auth_message">The local service %1$s is asking for credentials.</string>
     <string name="browser_auth_realm">Realm: %1$s</string>
